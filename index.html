@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   <header class="series-header">
     <div class="series-name">非公式！ポケモンツールシリーズ</div>
     <h1>非公式！ポケGO検索ワード生成</h1>
-    <div class="catch"><strong>条件を選ぶだけで検索ワードを自動生成</strong><span class="ver">Ver.1.4.0</span></div>
+    <div class="catch"><strong>条件を選ぶだけで検索ワードを自動生成</strong><span class="ver">Ver.1.5.0</span></div>
     <div class="lang-row">
       <span class="lang-label">出力:</span>
       <span class="seg" role="group" aria-label="出力ワードの言語">
@@ -225,8 +225,18 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
 
   <section class="card" id="examples">
     <h2>📚 ポケモンGO 検索ワードの作例集</h2>
-    <p class="hint">よく使われる条件の完成形です。コピーしてそのままゲームの検索欄に貼れます。文字列は上の出力言語（日本語／英語）に連動します。</p>
-    <div id="exampleList"></div>
+    <p class="hint">攻撃0・個体値0%・タグなし・色違い・今日ゲットなど、よく使われる条件の完成形です。コピーしてそのままゲームの検索欄に貼れます。文字列は上の出力言語（日本語／英語）に連動します。</p>
+    <div id="exampleList">
+      <div class="example" data-ex="atk0"><h3>攻撃0（攻撃の個体値が0のポケモン）</h3><div class="ex-row"><div class="ex-str">0こうげき</div><button type="button" class="ex-copy" data-excopy="atk0">コピー</button></div><p>「攻撃0」はPvP（GOバトルリーグ）向けの個体探しで定番の形です。数字は評価を表し、0＝個体値0そのもの、1＝1〜5、2＝6〜10、3＝11〜14、4＝15です。<br>ツールでは「評価・個体値」で こうげき＝0 を選ぶと作れます</p></div>
+      <div class="example" data-ex="pvp"><h3>PvP向けの配分（攻撃ひかえめ・防御とHP高め）</h3><div class="ex-row"><div class="ex-str">0こうげき&amp;3-4ぼうぎょ&amp;3-4HP</div><button type="button" class="ex-copy" data-excopy="pvp">コピー</button></div><p>スーパーリーグ等で使われる配分の目安です。<br>ツールでは「評価・個体値」で こうげき＝0、ぼうぎょ＝3-4、HP＝3-4 を選ぶと作れます</p></div>
+      <div class="example" data-ex="zero"><h3>個体値0%（オール0）</h3><div class="ex-row"><div class="ex-str">0こうげき&amp;0ぼうぎょ&amp;0HP</div><button type="button" class="ex-copy" data-excopy="zero">コピー</button></div><p>個体値0%はコレクション向けのレア枠です。<br>プリセット「個体値0%」でも作れます</p></div>
+      <div class="example" data-ex="hundo"><h3>個体値100%</h3><div class="ex-row"><div class="ex-str">4*</div><button type="button" class="ex-copy" data-excopy="hundo">コピー</button></div><p>いわゆる「100%個体」だけを絞り込みます。<br>プリセット「個体値100%」でも作れます</p></div>
+      <div class="example" data-ex="notag"><h3>タグなし（タグが付いていないポケモン）</h3><div class="ex-row"><div class="ex-str">!#</div><button type="button" class="ex-copy" data-excopy="notag">コピー</button></div><p>タグ付けの仕分けや、まだ整理していないポケモンの確認に使えます。<br>ツールでは「タグ・除外」の除外条件で「タグなし」を追加すると作れます</p></div>
+      <div class="example" data-ex="cleanup"><h3>ボックス整理の候補（博士送り）</h3><div class="ex-row"><div class="ex-str">!色違い&amp;!伝説のポケモン&amp;!まぼろし&amp;!しゃどう&amp;!ウルトラビースト&amp;!キラ&amp;!とくべつ&amp;!お気に入り&amp;!だいまっくす&amp;!きょだいまっくす&amp;!4*</div><button type="button" class="ex-copy" data-excopy="cleanup">コピー</button></div><p>大切な個体を除いた絞り込みです。博士に送る前に、必ずゲーム内で1匹ずつ目視確認してください。<br>プリセット「整理候補（博士送り）」でも作れます</p></div>
+      <div class="example" data-ex="shiny"><h3>色違いだけ</h3><div class="ex-row"><div class="ex-str">色違い</div><button type="button" class="ex-copy" data-excopy="shiny">コピー</button></div><p>色違いポケモンだけを絞り込みます。<br>ツールでは「特別な条件」で 色違い を選ぶと作れます</p></div>
+      <div class="example" data-ex="today"><h3>今日ゲットしたポケモン</h3><div class="ex-row"><div class="ex-str">日数0</div><button type="button" class="ex-copy" data-excopy="today">コピー</button></div><p>過去24時間以内にゲットしたポケモンです。<br>プリセット「今日ゲット」でも作れます</p></div>
+      <div class="example" data-ex="unevolved"><h3>未進化だけを探したいとき</h3><div class="ex-row"><div class="ex-str">進化</div><button type="button" class="ex-copy" data-excopy="unevolved">コピー</button></div><p>未進化だけを直接絞り込む公式の検索ワードはありません。代わりに使えるのが「進化」（今すぐ進化できるポケモン）で、未進化のうちアメが足りているものが対象になります。<br>ツールでは「特別な条件」の進化で「今すぐ進化できる」を選ぶと作れます</p></div>
+    </div>
   </section>
 
   <details class="card">
@@ -240,7 +250,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   </details>
 
   <footer>
-    非公式！ポケGO検索ワード生成 v1.4.0<br>
+    非公式！ポケGO検索ワード生成 v1.5.0<br>
     本ツールは非公式のファンツールです。Pokémon GO / Niantic / 任天堂 / 株式会社ポケモンとは関係ありません。<br>
     構文の根拠: Niantic公式ヘルプ、Pokémon GO Hub Database、ポケモンGO攻略図鑑、ポケモンWiki（2026-10-26調査）
   </footer>
@@ -268,7 +278,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
 
 <script>
 "use strict";
-const APP_VERSION = "1.4.0";
+const APP_VERSION = "1.5.0";
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
@@ -367,23 +377,26 @@ const IV_STATS = [
   {k:"def",label:"ぼうぎょ",ja:"ぼうぎょ",en:"defense"},
   {k:"hp",label:"HP",ja:"HP",en:"hp"}
 ];
-/* 作例集 (v1.4.0). Strings are built only from verified dictionary words.
+/* 作例集 (v1.4.0; v1.5.0: the same content is also written as static HTML
+   in the examples section so search engines see it without running JS;
+   renderExamples() re-renders from this array on language switch). Strings
+   are built only from verified dictionary words.
    "notag" !# : 9db filter table + GO Hub tag guide. "unevolved": no direct
    official keyword exists; the entry says so and offers 進化 as the closest. */
 const EXAMPLES = [
-  {id:"atk0",title:"攻撃の個体値が0のポケモン",ja:"0こうげき",en:"0attack",
-   note:"PvP（GOバトルリーグ）向けの個体探しで定番の形です。数字は評価を表し、0＝個体値0そのもの、1＝1〜5、2＝6〜10、3＝11〜14、4＝15です。",
+  {id:"atk0",title:"攻撃0（攻撃の個体値が0のポケモン）",ja:"0こうげき",en:"0attack",
+   note:"「攻撃0」はPvP（GOバトルリーグ）向けの個体探しで定番の形です。数字は評価を表し、0＝個体値0そのもの、1＝1〜5、2＝6〜10、3＝11〜14、4＝15です。",
    howto:"ツールでは「評価・個体値」で こうげき＝0 を選ぶと作れます"},
   {id:"pvp",title:"PvP向けの配分（攻撃ひかえめ・防御とHP高め）",ja:"0こうげき&3-4ぼうぎょ&3-4HP",en:"0attack&3-4defense&3-4hp",
    note:"スーパーリーグ等で使われる配分の目安です。",
    howto:"ツールでは「評価・個体値」で こうげき＝0、ぼうぎょ＝3-4、HP＝3-4 を選ぶと作れます"},
-  {id:"zero",title:"個体値オール0（0%）",ja:"0こうげき&0ぼうぎょ&0HP",en:"0attack&0defense&0hp",
-   note:"コレクション向けのレア枠です。",
+  {id:"zero",title:"個体値0%（オール0）",ja:"0こうげき&0ぼうぎょ&0HP",en:"0attack&0defense&0hp",
+   note:"個体値0%はコレクション向けのレア枠です。",
    howto:"プリセット「個体値0%」でも作れます"},
   {id:"hundo",title:"個体値100%",ja:"4*",en:"4*",
    note:"いわゆる「100%個体」だけを絞り込みます。",
    howto:"プリセット「個体値100%」でも作れます"},
-  {id:"notag",title:"タグが付いていないポケモン",ja:"!#",en:"!#",
+  {id:"notag",title:"タグなし（タグが付いていないポケモン）",ja:"!#",en:"!#",
    note:"タグ付けの仕分けや、まだ整理していないポケモンの確認に使えます。",
    howto:"ツールでは「タグ・除外」の除外条件で「タグなし」を追加すると作れます"},
   {id:"cleanup",title:"ボックス整理の候補（博士送り）",ja:"!色違い&!伝説のポケモン&!まぼろし&!しゃどう&!ウルトラビースト&!キラ&!とくべつ&!お気に入り&!だいまっくす&!きょだいまっくす&!4*",en:"!shiny&!legendary&!mythical&!shadow&!ultrabeast&!lucky&!costume&!favorite&!dynamax&!gigantamax&!4*",
