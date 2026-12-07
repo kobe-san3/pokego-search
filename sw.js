@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "pokego-search-1.5.2";
+const CACHE = "pokego-search-1.6.0";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./icon-180.png"];
 

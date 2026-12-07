@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   <header class="series-header">
     <div class="series-name">非公式！ポケモンツールシリーズ</div>
     <h1>非公式！ポケGO検索ワード生成</h1>
-    <div class="catch"><strong>条件を選ぶだけで検索ワードを自動生成</strong><span class="ver">Ver.1.5.2</span></div>
+    <div class="catch"><strong>条件を選ぶだけで検索ワードを自動生成</strong><span class="ver">Ver.1.6.0</span></div>
     <div class="lang-row">
       <span class="lang-label">出力:</span>
       <span class="seg" role="group" aria-label="出力ワードの言語">
@@ -124,15 +124,15 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   <!-- ============ SIMPLE MODE ============ -->
   <main id="simpleMode">
     <section class="card">
-      <h2>⭐ よく使うプリセット</h2>
+      <h2>⭐ よく使う秘蔵プリセット</h2>
       <p class="hint">タップすると条件がセットされます（今の条件は置き換わります）。</p>
       <div class="preset-grid">
-        <button class="preset" data-preset="hundo"><b>個体値100%</b>4* のポケモン</button>
-        <button class="preset" data-preset="zero"><b>個体値0%</b>0/0/0 のポケモン</button>
-        <button class="preset" data-preset="today"><b>今日ゲット</b>過去24時間以内</button>
-        <button class="preset" data-preset="shinyLegend"><b>色違い×伝説</b>両方に当てはまる</button>
-        <button class="preset" data-preset="canEvolve"><b>進化できる</b>今すぐ進化可能</button>
         <button class="preset" data-preset="cleanup"><b>整理候補（博士送り）</b>色違い・伝説・幻・シャドウ・UB・キラ・衣装・お気に入り・ダイマックス系・100%を除外</button>
+        <button class="preset" data-preset="luckyTrade"><b>キラ交換の種</b>2016〜2019年にゲットした古い個体</button>
+        <button class="preset" data-preset="purify"><b>精製で化けるシャドウ</b>評価3のシャドウ（精製で98〜100%に届く候補）</button>
+        <button class="preset" data-preset="pvp"><b>PvP厳選（攻撃0型）</b>攻撃0＆防御・HPが高めのリーグ用</button>
+        <button class="preset" data-preset="evolveMarathon"><b>進化マラソン</b>進化できる個体（特別・お気に入り・色違い・伝説は除外）</button>
+        <button class="preset" data-preset="distanceTrade"><b>遠距離トレード</b>ゲット場所が100km以上（アメXL・メダル用）</button>
       </div>
       <p class="small" style="margin:8px 0 0">※「整理候補」は博士送りの判断材料の表示だけです。送る前に必ずゲーム内で1匹ずつ目視確認してください。</p>
     </section>
@@ -250,7 +250,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   </details>
 
   <footer>
-    非公式！ポケGO検索ワード生成 v1.5.2<br>
+    非公式！ポケGO検索ワード生成 v1.6.0<br>
     本ツールは非公式のファンツールです。Pokémon GO / Niantic / 任天堂 / 株式会社ポケモンとは関係ありません。<br>
     構文の根拠: Niantic公式ヘルプ、Pokémon GO Hub Database、ポケモンGO攻略図鑑、ポケモンWiki（2026-10-26調査）
   </footer>
@@ -278,7 +278,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
 
 <script>
 "use strict";
-const APP_VERSION = "1.5.2";
+const APP_VERSION = "1.6.0";
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
@@ -608,12 +608,12 @@ $("resetBtn").addEventListener("click", () => { clearSimple(); render(); toast("
 document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
   clearSimple();
   const p = btn.dataset.preset;
-  if (p === "hundo") document.querySelector('input[name="star"][value="4*"]').checked = true;
-  if (p === "zero") { $("ivAtk").value = "0"; $("ivDef").value = "0"; $("ivHp").value = "0"; }
-  if (p === "today") { $("r_age_min").value = "0"; $("r_age_max").value = "0"; }
-  if (p === "shinyLegend") { $("kw_shiny").checked = true; $("kw_legendary").checked = true; }
-  if (p === "canEvolve") $("kw_evolve").checked = true;
   if (p === "cleanup") { simpleNot = [kwTerm("shiny", true), kwTerm("legendary", true), kwTerm("mythical", true), kwTerm("shadow", true), kwTerm("ultrabeast", true), kwTerm("lucky", true), kwTerm("costume", true), kwTerm("favorite", true), kwTerm("dynamax", true), kwTerm("gigantamax", true), T("4*", "4*", "評価 4*", true)]; renderNotList(); }
+  if (p === "luckyTrade") { $("r_year_min").value = "2016"; $("r_year_max").value = "2019"; }
+  if (p === "purify") { $("kw_shadow").checked = true; $("ivAtk").value = "3"; $("ivDef").value = "3"; $("ivHp").value = "3"; }
+  if (p === "pvp") { $("ivAtk").value = "0"; $("ivDef").value = "3-4"; $("ivHp").value = "3-4"; }
+  if (p === "evolveMarathon") { $("kw_evolve").checked = true; simpleNot = [kwTerm("costume", true), kwTerm("favorite", true), kwTerm("shiny", true), kwTerm("legendary", true)]; renderNotList(); }
+  if (p === "distanceTrade") { $("r_distance_min").value = "100"; }
   render(); toast("プリセットをセットしました");
 }));
 
