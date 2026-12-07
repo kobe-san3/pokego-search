@@ -111,7 +111,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   <header class="series-header">
     <div class="series-name">非公式！ポケモンツールシリーズ</div>
     <h1>非公式！ポケGO検索ワード生成</h1>
-    <div class="catch"><strong>条件を選ぶだけで検索ワードを自動生成</strong><span class="ver">Ver.1.6.0</span></div>
+    <div class="catch"><strong>条件を選ぶだけで検索ワードを自動生成</strong><span class="ver">Ver.1.8.0</span></div>
     <div class="lang-row">
       <span class="lang-label">出力:</span>
       <span class="seg" role="group" aria-label="出力ワードの言語">
@@ -127,7 +127,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
       <h2>⭐ よく使う秘蔵プリセット</h2>
       <p class="hint">タップすると条件がセットされます（今の条件は置き換わります）。</p>
       <div class="preset-grid">
-        <button class="preset" data-preset="cleanup"><b>整理候補（博士送り）</b>色違い・伝説・幻・シャドウ・UB・キラ・衣装・お気に入り・ダイマックス系・100%を除外</button>
+        <button class="preset" data-preset="cleanup"><b>整理候補（博士送り）</b>色違い・伝説・幻・シャドウ・UB・キラ・衣装・お気に入り・背景・ダイマックス系・100%を除外</button>
         <button class="preset" data-preset="luckyTrade"><b>キラ交換の種</b>2016〜2019年にゲットした古い個体</button>
         <button class="preset" data-preset="purify"><b>精製で化けるシャドウ</b>評価3のシャドウ（精製で98〜100%に届く候補）</button>
         <button class="preset" data-preset="pvp"><b>PvP厳選（攻撃0型）</b>攻撃0＆防御・HPが高めのリーグ用</button>
@@ -176,7 +176,10 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
       <label class="f">ゲットした年</label><div class="range"><input type="number" id="r_year_min" min="2016" max="2100" placeholder="例 2016"><span class="tilde">〜</span><input type="number" id="r_year_max" min="2016" max="2100" placeholder="最大"></div>
       <label class="f">相棒レベル（0〜5）</label><div class="range"><input type="number" id="r_buddy_min" min="0" max="5" placeholder="最小"><span class="tilde">〜</span><input type="number" id="r_buddy_max" min="0" max="5" placeholder="最大"></div>
       <p class="small">※相棒の日本語ワードは情報源で表記が揺れており、本ツールは実機系の「相棒を選ぶ」を使います（公式表記は「相棒」）。</p>
-      <label class="f">メガレベル（0〜3）</label><div class="range"><input type="number" id="r_mega_min" min="0" max="3" placeholder="最小"><span class="tilde">〜</span><input type="number" id="r_mega_max" min="0" max="3" placeholder="最大"></div>
+      <label class="f">メガレベル（0〜4）</label><div class="range"><input type="number" id="r_mega_min" min="0" max="4" placeholder="最小"><span class="tilde">〜</span><input type="number" id="r_mega_max" min="0" max="4" placeholder="最大"></div>
+      <label class="f">マックス技レベル（1〜3）</label><div class="range"><input type="number" id="r_maxmove_min" min="0" max="3" placeholder="最小"><span class="tilde">〜</span><input type="number" id="r_maxmove_max" min="0" max="3" placeholder="最大"></div>
+      <label class="f">ダイウォールレベル（1〜3）</label><div class="range"><input type="number" id="r_maxguard_min" min="0" max="3" placeholder="最小"><span class="tilde">〜</span><input type="number" id="r_maxguard_max" min="0" max="3" placeholder="最大"></div>
+      <label class="f">ダイリカバリーレベル（1〜3）</label><div class="range"><input type="number" id="r_maxspirit_min" min="0" max="3" placeholder="最小"><span class="tilde">〜</span><input type="number" id="r_maxspirit_max" min="0" max="3" placeholder="最大"></div>
     </section>
 
     <section class="card">
@@ -200,6 +203,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
         <select id="sMoveSlot2"><option value="">すべての技</option><option value="1">通常技（@1）</option><option value="2">ゲージ技（@2）</option><option value="3">開放技（@3）</option></select>
       </div>
       <label class="check"><input type="checkbox" id="sMoveSpecial"> 特別なわざ・レガシー技を持っている</label>
+      <label class="check"><input type="checkbox" id="sMoveField"> フィールド効果（アドベンチャー効果）のある技を持っている</label>
       <label class="f" for="sWeatherSlot">天候ブースト中の技</label>
       <select id="sWeatherSlot"><option value="off">指定しない</option><option value="">すべての技</option><option value="1">通常技（@1）</option><option value="2">ゲージ技（@2）</option><option value="3">開放技（@3）</option></select>
       <label class="f">タイプ相性で探す</label>
@@ -229,12 +233,13 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
     <div id="exampleList">
       <div class="example" data-ex="atk0"><h3>攻撃0（攻撃の個体値が0のポケモン）</h3><div class="ex-row"><div class="ex-str">0こうげき</div><button type="button" class="ex-copy" data-excopy="atk0">コピー</button></div><p>「攻撃0」はPvP（GOバトルリーグ）向けの個体探しで定番の形です。数字は評価を表し、0＝個体値0そのもの、1＝1〜5、2＝6〜10、3＝11〜14、4＝15です。<br>ツールでは「評価・個体値」で こうげき＝0 を選ぶと作れます</p></div>
       <div class="example" data-ex="pvp"><h3>PvP向けの配分（攻撃ひかえめ・防御とHP高め）</h3><div class="ex-row"><div class="ex-str">0こうげき&amp;3-4ぼうぎょ&amp;3-4HP</div><button type="button" class="ex-copy" data-excopy="pvp">コピー</button></div><p>スーパーリーグ等で使われる配分の目安です。<br>ツールでは「評価・個体値」で こうげき＝0、ぼうぎょ＝3-4、HP＝3-4 を選ぶと作れます</p></div>
-      <div class="example" data-ex="zero"><h3>個体値0%（オール0）</h3><div class="ex-row"><div class="ex-str">0こうげき&amp;0ぼうぎょ&amp;0HP</div><button type="button" class="ex-copy" data-excopy="zero">コピー</button></div><p>個体値0%はコレクション向けのレア枠です。<br>プリセット「個体値0%」でも作れます</p></div>
-      <div class="example" data-ex="hundo"><h3>個体値100%</h3><div class="ex-row"><div class="ex-str">4*</div><button type="button" class="ex-copy" data-excopy="hundo">コピー</button></div><p>いわゆる「100%個体」だけを絞り込みます。<br>プリセット「個体値100%」でも作れます</p></div>
+      <div class="example" data-ex="zero"><h3>個体値0%（オール0）</h3><div class="ex-row"><div class="ex-str">0こうげき&amp;0ぼうぎょ&amp;0HP</div><button type="button" class="ex-copy" data-excopy="zero">コピー</button></div><p>個体値0%はコレクション向けのレア枠です。<br>ツールでは「評価・個体値」で こうげき・ぼうぎょ・HP を全部 0 にすると作れます</p></div>
+      <div class="example" data-ex="hundo"><h3>個体値100%</h3><div class="ex-row"><div class="ex-str">4*</div><button type="button" class="ex-copy" data-excopy="hundo">コピー</button></div><p>いわゆる「100%個体」だけを絞り込みます。<br>ツールでは「評価」で 4* を選ぶと作れます</p></div>
       <div class="example" data-ex="notag"><h3>タグなし（タグが付いていないポケモン）</h3><div class="ex-row"><div class="ex-str">!#</div><button type="button" class="ex-copy" data-excopy="notag">コピー</button></div><p>タグ付けの仕分けや、まだ整理していないポケモンの確認に使えます。<br>ツールでは「タグ・除外」の除外条件で「タグなし」を追加すると作れます</p></div>
-      <div class="example" data-ex="cleanup"><h3>ボックス整理の候補（博士送り）</h3><div class="ex-row"><div class="ex-str">!色違い&amp;!伝説のポケモン&amp;!まぼろし&amp;!しゃどう&amp;!ウルトラビースト&amp;!キラ&amp;!とくべつ&amp;!お気に入り&amp;!だいまっくす&amp;!きょだいまっくす&amp;!4*</div><button type="button" class="ex-copy" data-excopy="cleanup">コピー</button></div><p>大切な個体を除いた絞り込みです。博士に送る前に、必ずゲーム内で1匹ずつ目視確認してください。<br>プリセット「整理候補（博士送り）」でも作れます</p></div>
+      <div class="example" data-ex="cleanup"><h3>ボックス整理の候補（博士送り）</h3><div class="ex-row"><div class="ex-str">!色違い&amp;!伝説のポケモン&amp;!まぼろし&amp;!しゃどう&amp;!ウルトラビースト&amp;!キラ&amp;!とくべつ&amp;!お気に入り&amp;!はいけい&amp;!だいまっくす&amp;!きょだいまっくす&amp;!4*</div><button type="button" class="ex-copy" data-excopy="cleanup">コピー</button></div><p>大切な個体を除いた絞り込みです。博士に送る前に、必ずゲーム内で1匹ずつ目視確認してください。<br>プリセット「整理候補（博士送り）」でも作れます</p></div>
       <div class="example" data-ex="shiny"><h3>色違いだけ</h3><div class="ex-row"><div class="ex-str">色違い</div><button type="button" class="ex-copy" data-excopy="shiny">コピー</button></div><p>色違いポケモンだけを絞り込みます。<br>ツールでは「特別な条件」で 色違い を選ぶと作れます</p></div>
-      <div class="example" data-ex="today"><h3>今日ゲットしたポケモン</h3><div class="ex-row"><div class="ex-str">日数0</div><button type="button" class="ex-copy" data-excopy="today">コピー</button></div><p>過去24時間以内にゲットしたポケモンです。<br>プリセット「今日ゲット」でも作れます</p></div>
+      <div class="example" data-ex="today"><h3>今日ゲットしたポケモン</h3><div class="ex-row"><div class="ex-str">日数0</div><button type="button" class="ex-copy" data-excopy="today">コピー</button></div><p>過去24時間以内にゲットしたポケモンです。<br>ツールでは「ゲットしてからの日数」の範囲で 0〜0 を入れると作れます</p></div>
+      <div class="example" data-ex="bg"><h3>背景つきポケモン（ロケーション／スペシャル）</h3><div class="ex-row"><div class="ex-str">はいけい</div><button type="button" class="ex-copy" data-excopy="bg">コピー</button></div><p>イベントで付く特別な背景のうち、ロケーション背景とスペシャル背景の両方が対象です。ロケーションだけは「ろけーしょんはいけい」、スペシャルだけは「すぺしゃるはいけい」でも探せます。<br>ツールでは「特別な条件」で 背景あり を選ぶと作れます</p></div>
       <div class="example" data-ex="unevolved"><h3>未進化だけを探したいとき</h3><div class="ex-row"><div class="ex-str">進化</div><button type="button" class="ex-copy" data-excopy="unevolved">コピー</button></div><p>未進化だけを直接絞り込む公式の検索ワードはありません。代わりに使えるのが「進化」（今すぐ進化できるポケモン）で、未進化のうちアメが足りているものが対象になります。<br>ツールでは「特別な条件」の進化で「今すぐ進化できる」を選ぶと作れます</p></div>
     </div>
   </section>
@@ -250,7 +255,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
   </details>
 
   <footer>
-    非公式！ポケGO検索ワード生成 v1.6.0<br>
+    非公式！ポケGO検索ワード生成 v1.8.0<br>
     本ツールは非公式のファンツールです。Pokémon GO / Niantic / 任天堂 / 株式会社ポケモンとは関係ありません。<br>
     構文の根拠: Niantic公式ヘルプ、Pokémon GO Hub Database、ポケモンGO攻略図鑑、ポケモンWiki（2026-10-26調査）
   </footer>
@@ -278,7 +283,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;line-height:1.7;padding
 
 <script>
 "use strict";
-const APP_VERSION = "1.6.0";
+const APP_VERSION = "1.8.0";
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
@@ -338,7 +343,9 @@ const KEYWORDS = [
   {k:"defender",cat:"special",label:"ジム防衛中",ja:"ジムを守るポケモン",en:"defender"},
   {k:"background",cat:"special",label:"背景あり",ja:"はいけい",en:"background"},
   {k:"specialbackground",cat:"special",label:"スペシャル背景",ja:"すぺしゃるはいけい",en:"specialbackground"},
-  {k:"locationbackground",cat:"special",label:"ロケーション背景",ja:null,en:"locationbackground"},
+  {k:"locationbackground",cat:"special",label:"ロケーション背景",ja:"ろけーしょんはいけい",en:"locationbackground"},
+  {k:"profilebackground",cat:"special",label:"プロフィール背景",ja:null,en:"profilebackground"},
+  {k:"languagetag",cat:"special",label:"言語タグ付き",ja:null,en:"languagetag"},
   {k:"candyxl",cat:"special",label:"アメXL強化済み",ja:"アメXL",en:"candyxl"},
   {k:"dynamax",cat:"special",label:"ダイマックス",ja:"だいまっくす",en:"dynamax"},
   {k:"gigantamax",cat:"special",label:"キョダイマックス",ja:"きょだいまっくす",en:"gigantamax"},
@@ -370,7 +377,10 @@ const RANGE_KEYS = [
   {k:"age",label:"日数",ja:"日数",en:"age"},
   {k:"year",label:"年",ja:"年",en:"year"},
   {k:"buddy",label:"相棒レベル",ja:"相棒を選ぶ",en:"buddy"},
-  {k:"mega",label:"メガレベル",ja:"メガ",en:"mega"}
+  {k:"mega",label:"メガレベル",ja:"メガ",en:"mega"},
+  {k:"maxmove",label:"マックス技レベル",ja:"まっくすわざ",en:"maxmove"},
+  {k:"maxguard",label:"ダイウォールレベル",ja:"だいうぉーる",en:"maxguard"},
+  {k:"maxspirit",label:"ダイリカバリーレベル",ja:"だいりかばりー",en:"maxspirit"}
 ];
 const IV_STATS = [
   {k:"atk",label:"こうげき",ja:"こうげき",en:"attack"},
@@ -392,14 +402,14 @@ const EXAMPLES = [
    howto:"ツールでは「評価・個体値」で こうげき＝0、ぼうぎょ＝3-4、HP＝3-4 を選ぶと作れます"},
   {id:"zero",title:"個体値0%（オール0）",ja:"0こうげき&0ぼうぎょ&0HP",en:"0attack&0defense&0hp",
    note:"個体値0%はコレクション向けのレア枠です。",
-   howto:"プリセット「個体値0%」でも作れます"},
+   howto:"ツールでは「評価・個体値」で こうげき・ぼうぎょ・HP を全部 0 にすると作れます"},
   {id:"hundo",title:"個体値100%",ja:"4*",en:"4*",
    note:"いわゆる「100%個体」だけを絞り込みます。",
-   howto:"プリセット「個体値100%」でも作れます"},
+   howto:"ツールでは「評価」で 4* を選ぶと作れます"},
   {id:"notag",title:"タグなし（タグが付いていないポケモン）",ja:"!#",en:"!#",
    note:"タグ付けの仕分けや、まだ整理していないポケモンの確認に使えます。",
    howto:"ツールでは「タグ・除外」の除外条件で「タグなし」を追加すると作れます"},
-  {id:"cleanup",title:"ボックス整理の候補（博士送り）",ja:"!色違い&!伝説のポケモン&!まぼろし&!しゃどう&!ウルトラビースト&!キラ&!とくべつ&!お気に入り&!だいまっくす&!きょだいまっくす&!4*",en:"!shiny&!legendary&!mythical&!shadow&!ultrabeast&!lucky&!costume&!favorite&!dynamax&!gigantamax&!4*",
+  {id:"cleanup",title:"ボックス整理の候補（博士送り）",ja:"!色違い&!伝説のポケモン&!まぼろし&!しゃどう&!ウルトラビースト&!キラ&!とくべつ&!お気に入り&!はいけい&!だいまっくす&!きょだいまっくす&!4*",en:"!shiny&!legendary&!mythical&!shadow&!ultrabeast&!lucky&!costume&!favorite&!background&!dynamax&!gigantamax&!4*",
    note:"大切な個体を除いた絞り込みです。博士に送る前に、必ずゲーム内で1匹ずつ目視確認してください。",
    howto:"プリセット「整理候補（博士送り）」でも作れます"},
   {id:"shiny",title:"色違いだけ",ja:"色違い",en:"shiny",
@@ -407,7 +417,10 @@ const EXAMPLES = [
    howto:"ツールでは「特別な条件」で 色違い を選ぶと作れます"},
   {id:"today",title:"今日ゲットしたポケモン",ja:"日数0",en:"age0",
    note:"過去24時間以内にゲットしたポケモンです。",
-   howto:"プリセット「今日ゲット」でも作れます"},
+   howto:"ツールでは「ゲットしてからの日数」の範囲で 0〜0 を入れると作れます"},
+  {id:"bg",title:"背景つきポケモン（ロケーション／スペシャル）",ja:"はいけい",en:"background",
+   note:"イベントで付く特別な背景のうち、ロケーション背景とスペシャル背景の両方が対象です。ロケーションだけは「ろけーしょんはいけい」、スペシャルだけは「すぺしゃるはいけい」でも探せます。",
+   howto:"ツールでは「特別な条件」で 背景あり を選ぶと作れます"},
   {id:"unevolved",title:"未進化だけを探したいとき",ja:"進化",en:"evolve",
    note:"未進化だけを直接絞り込む公式の検索ワードはありません。代わりに使えるのが「進化」（今すぐ進化できるポケモン）で、未進化のうちアメが足りているものが対象になります。",
    howto:"ツールでは「特別な条件」の進化で「今すぐ進化できる」を選ぶと作れます"}
@@ -567,6 +580,7 @@ function buildSimpleGroups() {
   if (mvS.text) { const slot = $("sMoveSlot").value; groups.push([T("@" + slot + mvS.text, "@" + slot + mvS.text, `技「${mvS.text}」${slot ? `(${slot}番スロット)` : ""}`)]); }
   if ($("sMoveType").value !== "") { const p = TYPES[Number($("sMoveType").value)]; const slot = $("sMoveSlot2").value; groups.push([T("@" + slot + p[0], "@" + slot + p[1], `${p[0]}タイプの技${slot ? `(${slot}番スロット)` : ""}`)]); }
   if ($("sMoveSpecial").checked) groups.push([T("@わざ", "@special", "特別なわざ・レガシー技")]);
+  if ($("sMoveField").checked) groups.push([T("ふぃーるど", "adventureeffect", "フィールド効果の技")]);
   if ($("sWeatherSlot").value !== "off") { const slot = $("sWeatherSlot").value; groups.push([T("@" + slot + "天候", "@" + slot + "weather", `天候ブースト技${slot ? `(${slot}番スロット)` : ""}`)]); }
   if ($("sWeak").value !== "") { const p = TYPES[Number($("sWeak").value)]; groups.push([T("<" + p[0], "<" + p[1], `${p[0]}が弱点`)]); }
   if ($("sStrong").value !== "") { const p = TYPES[Number($("sStrong").value)]; groups.push([T(">" + p[0], ">" + p[1], `${p[0]}に強い技`)]); }
@@ -608,7 +622,7 @@ $("resetBtn").addEventListener("click", () => { clearSimple(); render(); toast("
 document.querySelectorAll("[data-preset]").forEach(btn => btn.addEventListener("click", () => {
   clearSimple();
   const p = btn.dataset.preset;
-  if (p === "cleanup") { simpleNot = [kwTerm("shiny", true), kwTerm("legendary", true), kwTerm("mythical", true), kwTerm("shadow", true), kwTerm("ultrabeast", true), kwTerm("lucky", true), kwTerm("costume", true), kwTerm("favorite", true), kwTerm("dynamax", true), kwTerm("gigantamax", true), T("4*", "4*", "評価 4*", true)]; renderNotList(); }
+  if (p === "cleanup") { simpleNot = [kwTerm("shiny", true), kwTerm("legendary", true), kwTerm("mythical", true), kwTerm("shadow", true), kwTerm("ultrabeast", true), kwTerm("lucky", true), kwTerm("costume", true), kwTerm("favorite", true), kwTerm("background", true), kwTerm("dynamax", true), kwTerm("gigantamax", true), T("4*", "4*", "評価 4*", true)]; renderNotList(); }
   if (p === "luckyTrade") { $("r_year_min").value = "2016"; $("r_year_max").value = "2019"; }
   if (p === "purify") { $("kw_shadow").checked = true; $("ivAtk").value = "3"; $("ivDef").value = "3"; $("ivHp").value = "3"; }
   if (p === "pvp") { $("ivAtk").value = "0"; $("ivDef").value = "3-4"; $("ivHp").value = "3-4"; }
